@@ -1,0 +1,143 @@
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="text-white fw-bold">
+        <i class="fas fa-video me-2"></i>
+        <%= @meeting[:name] %>
+      </h1>
+      <a href="/" class="btn btn-outline-light">
+        <i class="fas fa-arrow-left me-2"></i>
+        Back to Meetings
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">
+          <i class="fas fa-info-circle me-2"></i>
+          Meeting Details
+        </h5>
+      </div>
+      
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Meeting ID:</label>
+              <div class="d-flex align-items-center">
+                <code class="bg-light px-2 py-1 rounded me-2"><%= @meeting[:meeting_id] %></code>
+                <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyToClipboard('<%= @meeting[:meeting_id] %>')">
+                  <i class="fas fa-copy"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Status:</label>
+              <div>
+                <span class="badge bg-success">
+                  <i class="fas fa-circle me-1"></i>
+                  Ready to Join
+                </span>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Created:</label>
+              <div><%= Time.parse(@meeting[:created_at]).strftime("%B %d, %Y at %I:%M %p") %></div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Max Participants:</label>
+              <div><%= @meeting[:max_participants] %></div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Duration:</label>
+              <div><%= @meeting[:duration] %> minutes</div>
+            </div>
+            
+            <div class="mb-3">
+              <label class="fw-bold text-muted">Recording:</label>
+              <div>
+                <% if @meeting[:record_meeting] == 1 %>
+                  <span class="badge bg-info">Enabled</span>
+                <% else %>
+                  <span class="badge bg-secondary">Disabled</span>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <% if @meeting[:welcome_msg] && !@meeting[:welcome_msg].empty? %>
+          <div class="mt-3">
+            <label class="fw-bold text-muted">Welcome Message:</label>
+            <div class="bg-light p-3 rounded">
+              <i class="fas fa-quote-left me-2 text-muted"></i>
+              <%= @meeting[:welcome_msg] %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">
+          <i class="fas fa-sign-in-alt me-2"></i>
+          Join Meeting
+        </h5>
+      </div>
+      
+      <div class="card-body">
+        <div class="mb-3">
+          <label class="fw-bold text-muted">Moderator Password:</label>
+          <div class="d-flex align-items-center">
+            <code class="bg-light px-2 py-1 rounded me-2"><%= @meeting[:moderator_pw] %></code>
+            <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyToClipboard('<%= @meeting[:moderator_pw] %>')">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="mb-3">
+          <label class="fw-bold text-muted">Attendee Password:</label>
+          <div class="d-flex align-items-center">
+            <code class="bg-light px-2 py-1 rounded me-2"><%= @meeting[:attendee_pw] %></code>
+            <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyToClipboard('<%= @meeting[:attendee_pw] %>')">
+              <i class="fas fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+          <a href="/meetings/<%= @meeting[:meeting_id] %>/join?role=moderator" class="btn btn-success btn-lg" target="_blank">
+            <i class="fas fa-sign-in-alt me-2"></i>
+            Join as Moderator
+          </a>
+          
+          <a href="/meetings/<%= @meeting[:meeting_id] %>/join?role=attendee" class="btn btn-outline-success" target="_blank">
+            <i class="fas fa-user me-2"></i>
+            Join as Attendee
+          </a>
+        </div>
+        
+        <div class="mt-3 text-center">
+          <small class="text-muted">
+            <i class="fas fa-info-circle me-1"></i>
+            Meeting will open in a new tab
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

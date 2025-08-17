@@ -1,0 +1,86 @@
+<div class="row">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="text-white fw-bold">
+        <i class="fas fa-video me-2"></i>
+        Meeting Rooms
+      </h1>
+      <a href="/meetings/new" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>
+        Create New Meeting
+      </a>
+    </div>
+  </div>
+</div>
+
+<% if @meetings.any? %>
+  <div class="row">
+    <% @meetings.each do |meeting| %>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card meeting-card h-100">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="card-title fw-bold text-primary">
+                <i class="fas fa-users me-2"></i>
+                <%= meeting[1] %>
+              </h5>
+              <span class="badge bg-success">
+                <i class="fas fa-circle me-1"></i>
+                Active
+              </span>
+            </div>
+            
+            <div class="mb-3">
+              <small class="text-muted">
+                <i class="fas fa-hashtag me-1"></i>
+                Meeting ID: <%= meeting[2] %>
+              </small>
+            </div>
+            
+            <% if meeting[5] && !meeting[5].empty? %>
+              <p class="card-text text-muted">
+                <i class="fas fa-comment me-1"></i>
+                <%= meeting[5].length > 100 ? meeting[5][0..100] + "..." : meeting[5] %>
+              </p>
+            <% end %>
+            
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="text-muted small">
+                <i class="fas fa-clock me-1"></i>
+                Created <%= Time.parse(meeting[10]).strftime("%B %d, %Y") %>
+              </div>
+              
+              <div class="btn-group" role="group">
+                <a href="/meetings/<%= meeting[2] %>/join?role=attendee" class="btn btn-success btn-sm" target="_blank">
+                  <i class="fas fa-sign-in-alt me-1"></i>
+                  Join
+                </a>
+                
+                <a href="/meetings/<%= meeting[2] %>" class="btn btn-outline-primary btn-sm">
+                  <i class="fas fa-eye me-1"></i>
+                  View
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="row">
+    <div class="col-12">
+      <div class="card text-center py-5">
+        <div class="card-body">
+          <i class="fas fa-video-slash fa-3x text-muted mb-3"></i>
+          <h4 class="text-muted">No meetings yet</h4>
+          <p class="text-muted mb-4">Create your first meeting room to get started</p>
+          <a href="/meetings/new" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Create Your First Meeting
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

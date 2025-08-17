@@ -1,0 +1,95 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">
+          <i class="fas fa-plus me-2"></i>
+          Create New Meeting Room
+        </h4>
+      </div>
+      
+      <div class="card-body">
+        <form method="POST" action="/meetings">
+          <div class="mb-3">
+            <label for="name" class="form-label fw-bold">Meeting Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Enter meeting name" required>
+            <div class="form-text">Give your meeting a descriptive name</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="meeting_id" class="form-label fw-bold">Meeting ID</label>
+            <input type="text" class="form-control" id="meeting_id" name="meeting_id" placeholder="Enter unique meeting ID">
+            <div class="form-text">A unique identifier for your meeting (leave blank for auto-generation)</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="moderator_pw" class="form-label fw-bold">Moderator Password</label>
+                <input type="text" class="form-control" id="moderator_pw" name="moderator_pw" placeholder="mod123">
+                <div class="form-text">Password for moderators</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="attendee_pw" class="form-label fw-bold">Attendee Password</label>
+                <input type="text" class="form-control" id="attendee_pw" name="attendee_pw" placeholder="att123">
+                <div class="form-text">Password for attendees</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="welcome_msg" class="form-label fw-bold">Welcome Message</label>
+            <textarea class="form-control" id="welcome_msg" name="welcome_msg" rows="3" placeholder="Welcome to our meeting!"></textarea>
+            <div class="form-text">Message displayed when participants join</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="max_participants" class="form-label fw-bold">Max Participants</label>
+                <input type="number" class="form-control" id="max_participants" name="max_participants" value="50" min="1" max="100">
+                <div class="form-text">Maximum number of participants</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="duration" class="form-label fw-bold">Duration (minutes)</label>
+                <input type="number" class="form-control" id="duration" name="duration" value="60" min="15" step="15">
+                <div class="form-text">Meeting duration in minutes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="record_meeting" name="record_meeting">
+              <label class="form-check-label" for="record_meeting">
+                Allow Recording
+              </label>
+            </div>
+            <div class="form-text">Allow this meeting to be recorded</div>
+          </div>
+
+          <div class="mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="private" name="private">
+              <label class="form-check-label" for="private">
+                Private Meeting
+              </label>
+            </div>
+            <div class="form-text">Make this meeting private (requires invitation)</div>
+          </div>
+
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="/" class="btn btn-outline-secondary me-md-2">Cancel</a>
+            <button type="submit" class="btn btn-primary">Create Meeting</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
